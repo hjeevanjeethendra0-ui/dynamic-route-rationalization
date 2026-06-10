@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+torch
+numpy
+pandas
+networkx
+requests
+python-dotenv
+pydantic
+redis

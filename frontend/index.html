@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Route Rationalization</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="navInstruction" class="nav-box hidden">Start navigation...</div>
+
+    <header class="header">
+      <h1>Dynamic Route Rationalization</h1>
+      <p>GCN-LSTM traffic prediction · A* routing · Dynamic congestion balancing</p>
+    </header>
+
+    <section class="controls" aria-label="Route Input">
+      <div class="field autocomplete-wrapper">
+        <label for="source">Source</label>
+        <input id="source" type="text" placeholder="e.g. Koramangala, Bengaluru" autocomplete="off" />
+      </div>
+      <div class="field autocomplete-wrapper">
+        <label for="destination">Destination</label>
+        <input id="destination" type="text" placeholder="e.g. Whitefield, Bengaluru" autocomplete="off" />
+      </div>
+      <div class="actions">
+        <button id="locationBtn"   type="button" class="secondary">📍 Use My Location</button>
+        <button id="addStopBtn"    type="button" class="secondary">＋ Add Stop</button>
+        <button id="optimizeBtn"   type="button">Optimize Route</button>
+        <button id="navigationBtn" type="button" class="secondary" disabled>▶ Start Navigation</button>
+      </div>
+      <div class="waypoints-panel">
+        <div class="waypoints-header">
+          <h2>Stops</h2>
+          <p>Optional intermediate waypoints</p>
+        </div>
+        <div id="waypoints" class="waypoints"></div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="map-shell">
+        <button id="recenterBtn" type="button" class="recenter-btn">🎯 Recenter</button>
+        <div id="map" class="map" aria-label="Map"></div>
+      </div>
+
+      <aside class="info">
+        <h2>Route Info</h2>
+        <div id="status" class="status">Enter source and destination, then click Optimize Route.</div>
+
+        <!-- Navigation live panel -->
+        <div id="navigationPanel" class="nav-panel hidden">
+          <div class="metric">
+            <span>Distance remaining</span>
+            <strong id="distanceRemaining">—</strong>
+          </div>
+          <div class="metric">
+            <span>Time remaining</span>
+            <strong id="timeRemaining">—</strong>
+          </div>
+        </div>
+
+        <!-- Follow toggle -->
+        <label class="toggle-row" for="followToggle">
+          <input id="followToggle" type="checkbox" checked />
+          <span>Follow my location</span>
+        </label>
+
+        <!-- WebSocket status (subtle, bottom of panel) -->
+        <div class="ws-status-row">
+          <span class="ws-label">Backend</span>
+          <span id="connectionStatus" class="connection-pill offline">Disconnected</span>
+        </div>
+
+        <!-- Selected route card -->
+        <div id="selectedRoute"></div>
+
+        <!-- Alternative routes -->
+        <h3>Available Routes</h3>
+        <ul id="alternatives"></ul>
+      </aside>
+    </section>
+  </div>
+
+  <script src="./js/map.js"></script>
+  <script
+    async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyByXrlr9a5akH4koVLIJUl-mRRthzTgvuU&libraries=geometry,places,marker&callback=initMap&loading=async">
+  </script>
+</body>
+</html>
